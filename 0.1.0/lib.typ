@@ -8,7 +8,6 @@
   arr.zip((sep,) * arr.len()).flatten().slice(0, -1)
 }
 
-
 #let section-in-header(
   fill: color,
   style: "bg-progress",
@@ -35,9 +34,9 @@
             curve.line((3%, 50%)),
             curve.line((0%, 100%)),
             curve.close()))
-        #text(size: 0.5em)[#box(width: 0.5em)#section.body]])
+        #text(size: 0.5em)[#box(width: 0.5em)#utils.short-heading(section)]])
       } else {
-        rect(fill:fill.lighten(30%))[#box(width: 0.5em)#text(size: 0.5em, fill: white, section.body)]
+        rect(fill:fill.lighten(30%))[#box(width: 0.5em)#text(size: 0.5em, fill: white, utils.short-heading(section))]
       }
     }
   } 
@@ -48,7 +47,7 @@
       set stack(dir: ttb, spacing: 0.2em)
       if in-current-section(section) {
         rect(fill: fill, stack(
-          text(size: 0.5em, fill: white)[#section.body],
+          text(size: 0.5em, fill: white)[#utils.short-heading(section)],
           stack(dir: ltr, spacing: 0.1em, ..(range(psp.num.at(0), psp.num.at(2) + 1)).map(x => {
             if x <= psp.num.at(1) {
               circle(width: 0.2em, stroke: white, fill: white)
@@ -65,7 +64,7 @@
             plot-circle = circle(width: 0.2em, stroke: fill.lighten(70%))
         }
         rect(fill: fill.lighten(30%), stack(
-          text(size: 0.5em, fill: fill.lighten(70%))[#section.body],
+          text(size: 0.5em, fill: fill.lighten(70%))[#utils.short-heading(section)],
           stack(dir: ltr, spacing: 0.1em, ..(range(0, get-section-pages(section, has-section-page: has-section-page))).map((_) => plot-circle))
         ))
       }
@@ -234,21 +233,18 @@
 #let new-section-slide(config: (:), level: 1, numbered: true, body) = touying-slide-wrapper(self => {
   let slide-body = {
     set std.align(horizon)
-    show: pad.with(20%)
     set text(size: 1.5em, fill: self.colors.primary, weight: "bold")
-    stack(
-      dir: ttb,
-      spacing: .65em,
-      utils.display-current-heading(level: level, numbered: numbered),
-      block(
-        height: 2pt,
-        width: 100%,
-        spacing: 0pt,
-        components.progress-bar(height: 2pt, self.colors.primary, self.colors.primary-light),
-      ),
-    )
+
+    utils.display-current-heading(level: level, numbered: numbered)
+    place(dy: 10pt, box(components.progress-bar(height: 2pt, self.colors.primary, self.colors.primary-light)))
     body
   }
+
+  let self = utils.merge-dicts(
+    self,
+    config-page(margin: (top: 0em, x: 15%, bottom: 1em)),
+  )
+
   touying-slide(self: self, config: config, slide-body)
 })
 

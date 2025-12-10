@@ -30,3 +30,5 @@ For other platforms: see https://github.com/typst/packages/tree/main
 - header-style
     - `berlin`: section title + circle
     - `bg-progress`: section + background progress bar
+- short-headings
+    - `= This is a long long header <sec:short-heading>`

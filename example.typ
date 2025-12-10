@@ -438,7 +438,8 @@ $
 ]
 ]
 
-= FoReco
+= FoReco: the Python pacakge for forecast reconciliation <sec:foreco>
+
 
 == `FoReco`
 
@@ -583,7 +584,7 @@ table.hline(), table.vline(x: 1),
 
 
 
-= FoRecopy
+= FoRecopy: the Python Package <sec:forecopy>
 
 == `FoRecopy`
 
@@ -627,4 +628,3 @@ Temporal hierarchy on Australia labour dataset.
   - FoRecopy: #link("https://github.com/danigiro/forecopy")[https://github.com/danigiro/forecopy]
 ]
 ]
-
