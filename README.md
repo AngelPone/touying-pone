@@ -10,6 +10,8 @@ mkdir -p ~/Library/Application\ Support/typst/packages/local
 git clone https://github.com/Angelpone/touying-pone ~/Library/Application\ Support/typst/packages/local/
 ```
 
+For other platforms: see https://github.com/typst/packages/tree/main
+
 ## Usage
 
 ```typ
