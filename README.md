@@ -7,7 +7,7 @@ MacOS:
 
 ```shell
 mkdir -p ~/Library/Application\ Support/typst/packages/local
-git clone https://github.com/Angelpone/touying-pone ~/Library/Application\ Support/typst/packages/local/
+git clone https://github.com/Angelpone/touying-pone ~/Library/Application\ Support/typst/packages/local/touying-pone
 ```
 
 For other platforms: see https://github.com/typst/packages/tree/main
