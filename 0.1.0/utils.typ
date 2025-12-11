@@ -1,4 +1,15 @@
 #import "@preview/touying:0.6.1": utils
+#import "@preview/fontawesome:0.6.0": fa-icon
+#import "@preview/use-academicons:0.1.0": ai-icon
+
+#let fa(name) = {
+  text(size: 0.66em, baseline: -0.1em)[~#fa-icon(name)~]
+}
+
+#let fai(name) = {
+  text(size: 0.7em, baseline: 0em)[~#ai-icon(name)~]
+}
+
 
 #let get-section-pages(section-heading, has-section-page: true) = {
   let next-siblings = query(heading.where(level: section-heading.level).after(section-heading.location(), inclusive: false))

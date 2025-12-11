@@ -21,37 +21,13 @@
 // cetz and fletcher bindings for touying
 #let cetz-canvas(..args) = align(center, touying-reducer.with(reduce: cetz.canvas, cover: cetz.draw.hide.with(bounds: true))(..args))
 
-#let new-section-slide(config: (:), level: 1, numbered: false, body) = touying-slide-wrapper(self => {
-  let slide-body = {
-    set std.align(horizon)
-    show: pad.with(14%)
-    set text(size: 1.5em, fill: self.colors.primary, weight: "bold")
-    stack(
-      dir: ttb,
-      spacing: .65em,
-      utils.display-current-heading(level: level, numbered: numbered),
-      block(
-        height: 2pt,
-        width: 100%,
-        spacing: 0pt,
-        components.progress-bar(height: 2pt, self.colors.primary, self.colors.primary-light),
-      ),
-    )
-    body
-  }
-  touying-slide(self: self, config: config, slide-body)
-})
-
-
 #show: pone-theme.with(
   aspect-ratio: "16-9",
-  header-right: none,
   header-style: "bg-progress",
+  show-bib-on-page: true,
   config-common(
     frozen-counters: (theorem-counter,),
-    // new-section-slide-fn: none,
-    // new-section-slide-fn: new-section-slide
-    ),  // freeze theorem counter for animation
+    ),
   config-info(
     title: [Forecast Reconciliation: statistical methods and tools],
     author: [Bohan Zhang],
@@ -65,9 +41,6 @@
     neutral-dark: deep-blue
 )
 )
-
-// font
-#set text(size: 23pt)
 
 // link
 
@@ -530,11 +503,7 @@ table.hline(), table.vline(x: 1),
 )]
 
 
-#let data = (
-  (text: "Ando, S., and Xiao, M. (2023), High-dimensional covariance matrix estimation: shrinkage toward a diagonal target. IMF Working Papers, 2023(257), A001.", url: "https://www.imf.org/en/publications/wp/issues/2023/12/08/high-dimensional-covariance-matrix-estimation-shrinkage-toward-a-diagonal-target-542025"),
-)
 
-#slides-reference(references: data)
 
 
 == `FoReco`: example with Australian labour dataset

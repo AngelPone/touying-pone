@@ -114,6 +114,15 @@
     )
     }
   }
+
+  let bib-body = {
+    let data = ((text: "", url: "https://google.com", arxiv: "https://arxiv.org", doi: "https://doi.org"),)
+    box(width: 100% + 3em,stack(spacing: 0.3em, 
+      line(length: 100%),
+      slides-reference(references: data)
+    ))
+  }
+
   let footer(self) = {
     components.left-and-right()[][
         #box(width: 0.25em)
@@ -132,7 +141,11 @@
     show: std.align.with(self.store.align)
     show: setting
     body
+    if self.store.show-bib-on-page {
+      place(bottom + left, bib-body, dx: -1.5em)
+    }
   }
+
   touying-slide(self: self, config: config, repeat: repeat, setting: new-setting, composer: composer, ..bodies)
 })
 
@@ -347,10 +360,10 @@
 #let pone-theme(
   aspect-ratio: "16-9",
   align: top,
-  header-height: auto,
   header-style: "berlin",
+  header-height: auto,
+  show-bib-on-page: true,
   header: utils.display-current-heading(level: 2, style: auto),
-  header-right: self => box(utils.display-current-heading(level: 1)) + h(.3em) + self.info.logo,
   ..args,
   body,
 ) = {
@@ -386,8 +399,8 @@
     config-store(
       align: align,
       header: header,
-      header-right: header-right,
       header-height: header-height,
+      show-bib-on-page: show-bib-on-page,
       header-style: header-style,
     ),
     ..args,
