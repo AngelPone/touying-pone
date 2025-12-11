@@ -27,8 +27,10 @@
     let next-section-page = 1
     if all-sections.filter(x => x.level == 1).len() > 0 {
       next-section-page = all-sections.filter(x => x.level == 1).first().location().page() - 1
-    } else {
+    } else if all-sections.len() > 0 {
       next-section-page = all-sections.last().location().page()
+    } else {
+      next-section-page = here().page()
     }
     section-page = section-page.page()
     if has-section-page {
