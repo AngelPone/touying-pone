@@ -2,7 +2,6 @@
 #import "@preview/fontawesome:0.6.0"
 
 #import "utils.typ": get-section-pages, page-section-progress
-#import "references.typ": slides-reference
 
 #let intersperse(arr, sep) = {
   arr.zip((sep,) * arr.len()).flatten().slice(0, -1)
@@ -115,14 +114,6 @@
     }
   }
 
-  let bib-body = {
-    let data = ((text: "", url: "https://google.com", arxiv: "https://arxiv.org", doi: "https://doi.org"),)
-    box(width: 100% + 3em,stack(spacing: 0.3em, 
-      line(length: 100%),
-      slides-reference(references: data)
-    ))
-  }
-
   let footer(self) = {
     components.left-and-right()[][
         #box(width: 0.25em)
@@ -141,9 +132,6 @@
     show: std.align.with(self.store.align)
     show: setting
     body
-    if self.store.show-bib-on-page {
-      place(bottom + left, bib-body, dx: -1.5em)
-    }
   }
 
   touying-slide(self: self, config: config, repeat: repeat, setting: new-setting, composer: composer, ..bodies)
@@ -362,7 +350,6 @@
   align: top,
   header-style: "berlin",
   header-height: auto,
-  show-bib-on-page: true,
   header: utils.display-current-heading(level: 2, style: auto),
   ..args,
   body,
@@ -384,6 +371,9 @@
         set text(size: 25pt)
         show heading.where(level: 3): set text(fill: self.colors.primary)
         show heading.where(level: 4): set text(fill: self.colors.primary)
+        show footnote.entry: set par(leading: 0.3em)
+        set footnote.entry(gap: 0.3em)
+        show footnote.entry: set text(size: 0.7em)
         body
       },
       alert: utils.alert-with-primary-color,
@@ -400,7 +390,6 @@
       align: align,
       header: header,
       header-height: header-height,
-      show-bib-on-page: show-bib-on-page,
       header-style: header-style,
     ),
     ..args,

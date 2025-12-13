@@ -19,11 +19,11 @@ For other platforms: see https://github.com/typst/packages/tree/main
 #show: pone-theme.with(
     // other args by touying
     header-style: "berlin",
-    show-bib-on-page: false, // default true
     config-common(
         // other config
         // default is not none
-        new-section-slide-fh: none
+        new-section-slide-fh: none,
+        show-bibliography-as-footnote: bibliography("references.bib")
     )
 )
 ```
@@ -33,4 +33,4 @@ For other platforms: see https://github.com/typst/packages/tree/main
     - `bg-progress`: section + background progress bar
 - short-headings
     - `= This is a long long header <sec:short-heading>`
-- Global countered references on the bottom of page, controlled by `show-bib-on-page`
+- `show-bibliography-as-footnote` show bibliography as footnote on each page.

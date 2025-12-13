@@ -24,9 +24,9 @@
 #show: pone-theme.with(
   aspect-ratio: "16-9",
   header-style: "bg-progress",
-  show-bib-on-page: true,
   config-common(
     frozen-counters: (theorem-counter,),
+    show-bibliography-as-footnote: bibliography("references.bib"),
     ),
   config-info(
     title: [Forecast Reconciliation: statistical methods and tools],
